@@ -60,7 +60,7 @@ public class WageService {
         String month = DateUtil.format(date, DatePattern.NORM_MONTH_PATTERN);
         Sheet sheet = workbook.createSheet(month);
         //设置为204%缩放
-        sheet.setZoom(190);
+        sheet.setZoom(178);
         //设置列宽度为12个字符
         sheet.setColumnWidth(5, 10 * 256);
         sheet.setColumnWidth(6, 10 * 256);
@@ -102,6 +102,7 @@ public class WageService {
         headerRow.createCell(9).setCellValue("高温补贴");
         headerRow.createCell(10).setCellValue("餐补");
         headerRow.createCell(11).setCellValue("全勤奖");
+        headerRow.createCell(12).setCellValue("预支工资");
 
 
         for (int i = 0; i < wages.size(); i++) {
@@ -120,6 +121,7 @@ public class WageService {
             dataRow.createCell(9).setCellValue(dto.getCalHighTempFee());
             dataRow.createCell(10).setCellValue(dto.getCalLunchFeeByA());
             dataRow.createCell(11).setCellValue(dto.getFullAward());
+            dataRow.createCell(12).setCellValue(dto.getAdvanceWage());
 
             //创建个人工资明细标签页
             Sheet personalSheet = workbook.createSheet(name);
@@ -149,7 +151,7 @@ public class WageService {
         //第1列宽度为15个字符
         sheet.setColumnWidth(0, 15 * 256);
         //设置为325%缩放
-        sheet.setZoom(325);
+        sheet.setZoom(310);
         //日期
         Row monthRow = sheet.createRow(0);
         monthRow.createCell(0).setCellValue("日期");
@@ -234,8 +236,16 @@ public class WageService {
         Cell fullAwardCell2 = fullAwardRow.createCell(1);
         fullAwardCell2.setCellValue(wage.getFullAward());
         fullAwardCell2.setCellStyle(borderStyle);
+        //预支工资
+        Row advanceWageRow = sheet.createRow(11);
+        Cell advanceWageCell1 = advanceWageRow.createCell(0);
+        advanceWageCell1.setCellValue("预支工资");
+        advanceWageCell1.setCellStyle(borderStyle);
+        Cell advanceWageCell2 = advanceWageRow.createCell(1);
+        advanceWageCell2.setCellValue(wage.getAdvanceWage());
+        advanceWageCell2.setCellStyle(borderStyle);
         //总工资
-        Row totalWageRow = sheet.createRow(11);
+        Row totalWageRow = sheet.createRow(12);
         Cell totalWageCell1 = totalWageRow.createCell(0);
         totalWageCell1.setCellValue("总工资");
         totalWageCell1.setCellStyle(borderStyle);
@@ -298,8 +308,10 @@ public class WageService {
                 fullAward = 100;
             }
 
+            //预支工资
+            Integer advanceWage = 0 - att.getAdvanceWage();
             //总工资
-            Integer totalWageByA = calWageInt + calLunchFeeByA + calHighTempFeeInt + fullAward;
+            Integer totalWageByA = calWageInt + calLunchFeeByA + calHighTempFeeInt + fullAward + advanceWage;
 
             WageDTO dto = new WageDTO();
             dto.setName(person.getName());
@@ -312,6 +324,7 @@ public class WageService {
             dto.setCalHighTempFee(calHighTempFeeInt);
             dto.setCalLunchFeeByA(calLunchFeeByA);
             dto.setFullAward(fullAward);
+            dto.setAdvanceWage(advanceWage);
             dto.setTotalWageByA(totalWageByA);
             wages.add(dto);
         });

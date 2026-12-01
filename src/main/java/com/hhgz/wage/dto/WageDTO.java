@@ -39,6 +39,8 @@ public class WageDTO {
      */
     private Integer fullAward;
 
+    private Integer advanceWage;
+
     private Integer totalWage;
 
     private Integer totalWageByX;

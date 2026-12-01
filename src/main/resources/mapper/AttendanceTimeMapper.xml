@@ -8,15 +8,13 @@
             <id property="id" column="id" jdbcType="INTEGER"/>
             <result property="name" column="name" jdbcType="VARCHAR"/>
             <result property="day" column="day" jdbcType="INTEGER"/>
-            <result property="hour" column="hour" jdbcType="INTEGER"/>
             <result property="minute" column="minute" jdbcType="INTEGER"/>
-            <result property="lunchDec" column="lunch_dec" jdbcType="INTEGER"/>
+            <result property="advanceWage" column="advance_wage" jdbcType="INTEGER"/>
             <result property="insertTime" column="insert_time" jdbcType="TIMESTAMP"/>
     </resultMap>
 
     <sql id="Base_Column_List">
         id,name,day,
-        hour,minute,lunch_dec,
-        insert_time
+        minute,advance_wage,insert_time
     </sql>
 </mapper>

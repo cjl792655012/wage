@@ -42,13 +42,6 @@ public class AttendanceTime implements Serializable {
     private Integer day;
 
     /**
-     * 请假小时数
-     */
-    @ApiModelProperty(value = "请假小时数")
-    @TableField(value = "hour")
-    private Integer hour;
-
-    /**
      * 请假分钟数
      */
     @ApiModelProperty(value = "请假分钟数")
@@ -56,11 +49,11 @@ public class AttendanceTime implements Serializable {
     private Integer minute;
 
     /**
-     * 午餐扣减系数
+     * 预支工资
      */
-    @ApiModelProperty(value = "午餐扣减系数")
-    @TableField(value = "lunch_dec")
-    private Integer lunchDec;
+    @ApiModelProperty(value = "预支工资")
+    @TableField(value = "advance_wage")
+    private Integer advanceWage;
 
     /**
      * 插入时间
