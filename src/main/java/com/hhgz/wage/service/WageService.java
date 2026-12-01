@@ -151,7 +151,7 @@ public class WageService {
         //第1列宽度为15个字符
         sheet.setColumnWidth(0, 15 * 256);
         //设置为325%缩放
-        sheet.setZoom(310);
+        sheet.setZoom(295);
         //日期
         Row monthRow = sheet.createRow(0);
         monthRow.createCell(0).setCellValue("日期");
